@@ -8,7 +8,7 @@ def test_solid_motor_info(mock_show, cesaroni_m1670):
     ----------
     mock_show : mock
         Mock of the matplotlib.pyplot.show function.
-    hybrid_motor : rocketpy.HybridMotor
+    cesaroni_m1670 : rocketpy.SolidMotor
         The SolidMotor object to be used in the tests.
     """
     assert cesaroni_m1670.info() is None

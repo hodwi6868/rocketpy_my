@@ -203,7 +203,7 @@ def test_hybrid_motor_only_radial_burn_behavior(hybrid_motor):
     motor.solid.evaluate_geometry()
     assert motor.solid.only_radial_burn is False
 
-    # In this case the burning area also considers tha bases of the grain
+    # In this case the burning area also considers the bases of the grain  
     inner_radius = motor.solid.grain_inner_radius(0)
     outer_radius = motor.solid.grain_outer_radius
     burn_area_total = (
