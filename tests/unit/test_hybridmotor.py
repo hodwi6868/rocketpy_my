@@ -177,6 +177,7 @@ def test_hybrid_motor_inertia(hybrid_motor, spherical_oxidizer_tank):
         # Assert cylindrical symmetry
         assert pytest.approx(hybrid_motor.propellant_I_22(t)) == propellant_inertia(t)
 
+
 def test_hybrid_motor_only_radial_burn_behavior(hybrid_motor):
     """
     Test if only_radial_burn flag in HybridMotor propagates to its SolidMotor
@@ -203,7 +204,7 @@ def test_hybrid_motor_only_radial_burn_behavior(hybrid_motor):
     motor.solid.evaluate_geometry()
     assert motor.solid.only_radial_burn is False
 
-    # In this case the burning area also considers the bases of the grain  
+    # In this case the burning area also considers the bases of the grain
     inner_radius = motor.solid.grain_inner_radius(0)
     outer_radius = motor.solid.grain_outer_radius
     burn_area_total = (
