@@ -5,7 +5,6 @@ import numpy as np
 import pytest
 
 from rocketpy._encoders import RocketPyDecoder, RocketPyEncoder
-
 from rocketpy.tools import from_hex_decode
 
 
