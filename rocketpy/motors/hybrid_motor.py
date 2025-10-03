@@ -194,9 +194,10 @@ class HybridMotor(Motor):
         Atmospheric pressure in Pa at which the thrust data was recorded.
         It will allow to obtain the net thrust in the Flight class.
     SolidMotor.only_radial_burn : bool
-        If True, grain regression is restricted to radial burn only (inner radius growth). 
+        If True, grain regression is restricted to radial burn only (inner radius growth).
         Grain length remains constant throughout the burn. Default is False.
-    """    
+    """
+
     # pylint: disable=too-many-arguments
     def __init__(  # pylint: disable=too-many-arguments
         self,
