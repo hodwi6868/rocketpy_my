@@ -417,9 +417,9 @@ class SolidMotor(Motor):
             self.total_impulse / self.propellant_initial_mass
         ).set_discrete_based_on_model(self.thrust)
 
-    @property
-    def only_radial_burn(self):
-        return self._only_radial_burn
+    # @property
+    # def only_radial_burn(self):
+    #     return self._only_radial_burn
 
     @property
     def propellant_initial_mass(self):
