@@ -193,8 +193,10 @@ class SolidMotor(Motor):
     SolidMotor.reference_pressure : int, float
         Atmospheric pressure in Pa at which the thrust data was recorded.
         It will allow to obtain the net thrust in the Flight class.
+    SolidMotor.only_radial_burn : bool
+        If True, grain regression is restricted to radial burn only (inner radius growth). 
+        Grain length remains constant throughout the burn. Default is False.
     """
-
     # pylint: disable=too-many-arguments
     def __init__(
         self,
@@ -413,6 +415,10 @@ class SolidMotor(Motor):
         return Function(
             self.total_impulse / self.propellant_initial_mass
         ).set_discrete_based_on_model(self.thrust)
+    
+    @property
+    def only_radial_burn(self):
+        return self._only_radial_burn
 
     @property
     def propellant_initial_mass(self):

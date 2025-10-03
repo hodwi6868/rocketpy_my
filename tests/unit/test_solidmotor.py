@@ -282,7 +282,15 @@ def test_reshape_thrust_curve_asserts_resultant_thrust_curve_correct(
 
 
 def test_only_radial_burn_parameter_effect(cesaroni_m1670):
-    # Tests if the only_radial_burn flag is properly set
+    """Tests the effect of the only_radial_burn parameter on burn area
+    calculation. When enabled, the burn area should only account for
+    the radial surface of the grains (no axial regression).
+
+    Parameters
+    ----------
+    cesaroni_m1670 : rocketpy.SolidMotor
+        The SolidMotor object used in the test.
+    """
     motor = cesaroni_m1670
     motor.only_radial_burn = True
     assert motor.only_radial_burn is True
@@ -298,7 +306,15 @@ def test_only_radial_burn_parameter_effect(cesaroni_m1670):
 
 
 def test_evaluate_geometry_updates_properties(cesaroni_m1670):
-    # Checks if after instantiation, grain_inner_radius and grain_height are valid functions
+    """Tests if the grain geometry evaluation correctly updates SolidMotor
+    properties after instantiation. It ensures that grain geometry
+    functions are created and behave as expected.
+
+    Parameters
+    ----------
+    cesaroni_m1670 : rocketpy.SolidMotor
+        The SolidMotor object used in the test.
+    """
     motor = cesaroni_m1670
 
     assert hasattr(motor, "grain_inner_radius")

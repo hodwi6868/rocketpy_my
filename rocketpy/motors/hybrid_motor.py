@@ -193,8 +193,11 @@ class HybridMotor(Motor):
     HybridMotor.reference_pressure : int, float
         Atmospheric pressure in Pa at which the thrust data was recorded.
         It will allow to obtain the net thrust in the Flight class.
-    """
-
+    SolidMotor.only_radial_burn : bool
+        If True, grain regression is restricted to radial burn only (inner radius growth). 
+        Grain length remains constant throughout the burn. Default is False.
+    """    
+    # pylint: disable=too-many-arguments
     def __init__(  # pylint: disable=too-many-arguments
         self,
         thrust_source,
@@ -314,6 +317,11 @@ class HybridMotor(Motor):
             "nozzle_to_combustion_chamber".
         reference_pressure : int, float, optional
             Atmospheric pressure in Pa at which the thrust data was recorded.
+        only_radial_burn : boolean, optional
+            If True, inhibits the grain from burning axially, only computing
+            radial burn. If False, allows the grain to also burn
+            axially. May be useful for axially inhibited grains or hybrid motors.
+            Default is False.
 
         Returns
         -------
